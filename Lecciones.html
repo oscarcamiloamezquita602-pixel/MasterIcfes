@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="/css/estilo.css">
+<link rel="stylesheet" href="/css/estilos.css">
+  <meta charset="UTF-8">
+  <title>MasterICFES</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('/Imagenes/Fondo pantalla.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+    }
+
+    header {
+      background-color: #1e40af; /* Azul fuerte */
+      color: white;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .contenido {
+      margin-top: 100px;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: #1e293b;
+    }
+
+    p {
+      font-size: 18px;
+      color: #4b5563;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 16px;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Estilos para los botones de lecciones desplegables */
+    .lecciones-container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgba(30, 64, 175, 0.15);
+    }
+    .leccion-item {
+      margin-bottom: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .leccion-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(30, 64, 175, 0.2);
+    }
+    .leccion-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: white;
+      border: none;
+      padding: 20px 24px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.3s;
+    }
+    .leccion-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
+    }
+    .leccion-btn .icono {
+      font-size: 1.5rem;
+      transition: transform 0.3s;
+    }
+    .leccion-item.activo .leccion-btn .icono {
+      transform: rotate(180deg);
+    }
+    .leccion-contenido {
+      max-height: 0;
+      overflow: hidden;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 100%);
+      transition: max-height 0.4s ease, padding 0.4s ease;
+      padding: 0 24px;
+    }
+    .leccion-item.activo .leccion-contenido {
+      max-height: 400px;
+      padding: 24px;
+    }
+    .leccion-descripcion {
+      font-size: 1.1rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .leccion-link {
+      display: inline-block;
+      background: linear-gradient(90deg, #10b981 0%, #059669 100%);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .leccion-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.4);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html"> MasterICFES</a>
+    <nav>
+      <a href="Lecciones.html">Lecciones</a>
+      <a href="Evaluar.html">Evaluación</a>
+      <a href="Creditos.html">Créditos</a>
+    </nav>
+  </header>
+  <section class="contenido">
+    <h1 style="color: #1e40af; font-size: 2.5rem; font-weight: 800; margin-bottom: 16px;">📚 Lecciones ICFES</h1>
+    <p style="color: #475569; font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px auto;">
+      Selecciona una lección para ver su descripción y comenzar a practicar.
+    </p>
+
+    <div class="lecciones-container">
+      <!-- Lección 1 -->
+      <div class="leccion-item" data-leccion="1">
+        <button class="leccion-btn" onclick="toggleLeccion(1)">
+          <span>📖 Lección 1: Letreros y Mensajes</span>
+          <span class="icono">▼</span>
+        </button>
+        <div class="leccion-contenido">
+          <p class="leccion-descripcion">
+            En esta lección aprenderás a interpretar letreros y mensajes cotidianos en inglés. 
+            Practica identificando el significado literal de avisos, señales y carteles comunes.
+            Ideal para mejorar tu comprensión de lectura básica.
+          </p>
+          <a href="Lecciones/Leccion 1.html" class="leccion-link">Ir a la Lección 1 ➡️</a>
+        </div>
+      </div>
+
+      <!-- Lección 2 -->
+      <div class="leccion-item" data-leccion="2">
+        <button class="leccion-btn" onclick="toggleLeccion(2)">
+          <span>✍️ Lección 2: Completa el Texto</span>
+          <span class="icono">▼</span>
+        </button>
+        <div class="leccion-contenido">
+          <p class="leccion-descripcion">
+            Desarrolla tu habilidad para completar textos con las palabras correctas. 
+            Esta lección te ayuda a reforzar gramática, vocabulario y coherencia textual.
+            Perfecto para prepararte para ejercicios de "fill in the blanks".
+          </p>
+          <a href="Lecciones/leccion 2.html" class="leccion-link">Ir a la Lección 2 ➡️</a>
+        </div>
+      </div>
+
+      <!-- Lección 3 -->
+      <div class="leccion-item" data-leccion="3">
+        <button class="leccion-btn" onclick="toggleLeccion(3)">
+          <span>🦋 Lección 3: The Monarch Butterfly</span>
+          <span class="icono">▼</span>
+        </button>
+        <div class="leccion-contenido">
+          <p class="leccion-descripcion">
+            Lee un texto fascinante sobre la mariposa monarca y responde preguntas de comprensión. 
+            Mejora tu capacidad de análisis y extracción de información clave de textos informativos.
+            Incluye 7 preguntas de opción múltiple.
+          </p>
+          <a href="Lecciones/Leccion 3.html" class="leccion-link">Ir a la Lección 3 ➡️</a>
+        </div>
+      </div>
+
+      <!-- Lección 4 -->
+      <div class="leccion-item" data-leccion="4">
+        <button class="leccion-btn" onclick="toggleLeccion(4)">
+          <span>⚽ Lección 4: Football World Cup</span>
+          <span class="icono">▼</span>
+        </button>
+        <div class="leccion-contenido">
+          <p class="leccion-descripcion">
+            Completa un texto sobre la Copa Mundial de Fútbol eligiendo las palabras correctas. 
+            Practica gramática avanzada, conectores y vocabulario contextual.
+            Contiene 10 preguntas con 4 opciones cada una.
+          </p>
+          <a href="Lecciones/leccion 4.html" class="leccion-link">Ir a la Lección 4 ➡️</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleLeccion(numero) {
+      const item = document.querySelector(`.leccion-item[data-leccion="${numero}"]`);
+      const yaActivo = item.classList.contains('activo');
+      
+      // Cerrar todas las lecciones
+      document.querySelectorAll('.leccion-item').forEach(el => {
+        el.classList.remove('activo');
+      });
+      
+      // Si no estaba activo, abrirlo
+      if (!yaActivo) {
+        item.classList.add('activo');
+      }
+    }
+  </script>
+</body>
+</html>

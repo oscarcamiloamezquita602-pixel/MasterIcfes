@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="/css/estilo.css">
+<link rel="stylesheet" href="/css/estilos.css">
+   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluacion 1 - Práctica ICFES</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f4f4f4;
+      background-image: url('/Imagenes/Fondo pantalla.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      padding: 20px;
+    }
+    .pregunta {
+      background-color: #fff;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+    img.pregunta-img {
+      display: block;
+      margin: 10px auto;
+      width: 300px;
+      height: auto;
+    }
+    .respuesta-correcta {
+      display: none;
+      color: green;
+      font-weight: bold;
+    }
+    .resultado {
+      font-weight: bold;
+      margin-top: 20px;
+      color: blue;
+    }
+    .boton-nav {
+      background-color: #163bbf;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 24px;
+      margin: 10px 8px 0 0;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(22,59,191,0.2);
+      transition: background 0.2s;
+    }
+    .boton-nav:disabled {
+      background-color: #ccc;
+      color: #666;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .boton-nav.enviar {
+      background-color: #28a745;
+    }
+    .boton-nav.enviar:hover {
+      background-color: #218838;
+    }
+    .boton-nav:hover:not(:disabled) {
+      background-color: #0d2a7a;
+    }
+    .resumen-pregunta {
+      background: #fff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      padding: 12px;
+    }
+    .resumen-correcta {
+      color: green;
+      font-weight: bold;
+    }
+    .resumen-incorrecta {
+      color: red;
+      font-weight: bold;
+    }
+    .resumen-opcion {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header style="background-color:#1e40af; color:white; padding:20px 0; display:flex; justify-content:space-between; align-items:center; padding:15px 60px;">
+  <span class="logo" style="font-weight:bold; font-size:24px;">
+    <a href="../index.html" style="color:white; text-decoration:none;">MasterICFES</a>
+  </span>
+  <nav>
+    <a href="../Lecciones.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Lecciones</a>
+    <a href="../Evaluar.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Evaluación</a>
+    <a href="../Creditos.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Créditos</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h2>Lección 1 - Práctica ICFES</h2>
+    <div style="font-size:1.25rem; color:#1e40af; font-weight:bold; margin-bottom:24px; text-align:center;">Lee el letrero y marca la opción que exprese de manera literal el mensaje que aparece en él</div>
+  <form id="formulario">
+    <div id="preguntaActual"></div>
+    <div id="botonesNav" style="margin-top:10px;"></div>
+  </form>
+  <div id="pantallaResumen" style="display:none;"></div>
+  
+</div>
+
+  <script>
+  
+  const preguntas = [
+    {
+      id: 1,
+  texto: "<img class='pregunta-img' src='Fotos leccion 1/Punto 1.png' alt='Pregunta 1'>",
+      opciones: ["A. in a living room", "B. in a bedroom", "C. in a classroom"],
+      correcta: "c",
+      explicacion: "C. in a classroom"
+    },
+    {
+      id: 2,
+  texto: "<img class='pregunta-img' src='Fotos leccion 1/Punto 2.png' alt='Pregunta 2'>",
+      opciones: ["A. in a flat", "B. in a shop", "C. in a kitchen"],
+      correcta: "b",
+      explicacion: "B. in a shop"
+    },
+    {
+      id: 3,
+  texto: "<img class='pregunta-img' src='Fotos leccion 1/Punto 3.png' alt='Pregunta 3'>",
+      opciones: ["A. on a bike", "B. on a boat", "C. on a bus"],
+      correcta: "c",
+      explicacion: "C. on a bus"
+    },
+    {
+      id: 4,
+  texto: "<img class='pregunta-img' src='Fotos leccion 1/Punto 4.png' alt='Pregunta 4'>",
+      opciones: ["A. in a store", "B. at a beach", "C. on a plane"],
+      correcta: "a",
+      explicacion: "A. in a store"
+    },
+    {
+      id: 5,
+  texto: "<img class='pregunta-img' src='Fotos leccion 1/Punto 5.png' alt='Pregunta 5'>",
+      opciones: ["A. in a park", "B. at a school", "C. on a train"],
+      correcta: "b",
+      explicacion: "B. at a school"
+    }
+  ];
+
+  let ordenPreguntas = [];
+  let actual = 0;
+  let respuestasUsuario = Array(5).fill(null);
+
+  function barajar(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+  }
+
+  function mostrarPregunta() {
+    const pregunta = preguntas[ordenPreguntas[actual]];
+    let html = `<div class='pregunta pregunta-flex' style="display:flex; align-items:center; justify-content:center; gap:32px; background:linear-gradient(120deg,#f0f4ff 60%,#e0ffe7 100%); box-shadow:0 4px 16px rgba(30,64,175,0.10); border:2px solid #1e40af;">`;
+    html += `<div style='flex:0 0 auto; text-align:center;'>${pregunta.texto}</div>`;
+    html += `<div style='flex:1 1 0; display:flex; flex-direction:column; align-items:flex-start; justify-content:center;'>`;
+    ['a','b','c'].forEach((letra, idx) => {
+      html += `<label style='margin:10px 0; font-size:1.1rem; background:#fff; border-radius:8px; padding:8px 18px; box-shadow:0 2px 8px rgba(30,64,175,0.07); cursor:pointer; display:block;'><input type='radio' name='opcion' value='${letra}' style='margin-right:10px;' ${respuestasUsuario[actual]===letra?'checked':''}> ${pregunta.opciones[idx]}</label>`;
+    });
+    html += `</div></div>`;
+    document.getElementById('preguntaActual').innerHTML = html;
+
+    
+    let navHtml = '';
+    if (actual > 0) {
+      navHtml += `<button type="button" class="boton-nav" id="btnAnterior">Anterior</button>`;
+    }
+    if (actual < preguntas.length - 1) {
+      navHtml += `<button type="button" class="boton-nav" id="btnSiguiente" disabled>Siguiente</button>`;
+    } else {
+      navHtml += `<button type="button" class="boton-nav enviar" id="btnEnviar" disabled>Enviar</button>`;
+    }
+    document.getElementById('botonesNav').innerHTML = navHtml;
+
+    
+    if (actual > 0) {
+      document.getElementById('btnAnterior').onclick = () => {
+        actual--;
+        mostrarPregunta();
+      };
+    }
+    if (actual < preguntas.length - 1) {
+      document.getElementById('btnSiguiente').onclick = () => {
+        actual++;
+        mostrarPregunta();
+      };
+    } else {
+      document.getElementById('btnEnviar').onclick = mostrarResumen;
+    }
+
+    
+    if (respuestasUsuario[actual]) {
+      if (actual < preguntas.length - 1) {
+        document.getElementById('btnSiguiente').disabled = false;
+      } else {
+        document.getElementById('btnEnviar').disabled = false;
+      }
+    }
+    
+    document.querySelectorAll("input[name='opcion']").forEach(input => {
+      input.onchange = () => {
+        respuestasUsuario[actual] = input.value;
+        if (actual < preguntas.length - 1) {
+          document.getElementById('btnSiguiente').disabled = false;
+        } else {
+          document.getElementById('btnEnviar').disabled = false;
+        }
+      };
+    });
+  }
+
+  function mostrarResumen() {
+    
+    let correctas = 0;
+    let resumenHtml = `
+      <div class='pregunta' style="background: linear-gradient(120deg, #e0e7ff 60%, #c7ffd8 100%); box-shadow: 0 8px 32px rgba(30,64,175,0.18); border: 2px solid #1e40af; text-align:center;">
+        <h2 style="color:#1e40af; font-size:2.2rem; margin-bottom:0.5em; letter-spacing:1px;">¡Resultados de tu práctica!</h2>
+        <div style="font-size:1.3rem; margin-bottom:1em; color:#2563eb; font-weight:bold;">Respondiste correctamente <span style='font-size:2rem; color:#22c55e;'><b id='aciertos'></b></span> de 5 preguntas.</div>
+        <div style="margin-bottom:1.2em;">
+          <span style="font-size:2.5rem;">🎉</span>
+        </div>
+      </div>
+    `;
+    for (let idx = 0; idx < preguntas.length; idx++) {
+      const pregunta = preguntas[ordenPreguntas[idx]];
+      const resp = respuestasUsuario[idx];
+      let estado = '';
+      if (resp === pregunta.correcta) {
+        estado = `<span class="resumen-correcta">✅ Correcta</span>`;
+        correctas++;
+      } else if (resp) {
+        estado = `<span class="resumen-incorrecta">❌ Incorrecta</span>`;
+      } else {
+        estado = `<span class="resumen-incorrecta">❌ Sin responder</span>`;
+      }
+      let opcionesHtml = '';
+      ['a','b','c'].forEach((letra, opIdx) => {
+        opcionesHtml += `<div><strong>${letra.toUpperCase()}.</strong> ${pregunta.opciones[opIdx]}${resp===letra?' <span class="resumen-opcion">(Tu respuesta)</span>':''}${pregunta.correcta===letra?' <span style="color:green;">(Correcta)</span>':''}</div>`;
+      });
+      resumenHtml += `<div class="resumen-pregunta">
+        <p><strong>Pregunta ${idx+1}:</strong></p>
+        ${pregunta.texto}
+        <div>${opcionesHtml}</div>
+        <div>${estado}</div>
+        <div><em>Explicación: ${pregunta.explicacion}</em></div>
+      </div>`;
+    }
+    // Agregar botón para regresar a evaluaciones
+    resumenHtml += `
+      <div style="text-align: center; margin: 30px 0;">
+        <button onclick="location.href='../Evaluar.html'" style="
+          padding: 15px 30px;
+          font-size: 18px;
+          font-weight: bold;
+          background: linear-gradient(90deg, #2563eb 60%, #1e40af 100%);
+          color: white;
+          border: none;
+          border-radius: 12px;
+          cursor: pointer;
+          box-shadow: 0 4px 16px rgba(30,64,175,0.3);
+          transition: transform 0.2s, box-shadow 0.2s;
+        " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(30,64,175,0.4)'" 
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(30,64,175,0.3)'">
+          🔄 Hacer otra evaluación
+        </button>
+      </div>
+    `;
+    document.getElementById('pantallaResumen').innerHTML = resumenHtml.replace('<b id=\'aciertos\'></b>', correctas);
+    document.getElementById('formulario').style.display = 'none';
+    document.getElementById('pantallaResumen').style.display = '';
+  }
+
+  window.onload = function() {
+    ordenPreguntas = barajar([0,1,2,3,4]);
+    actual = 0;
+    respuestasUsuario = Array(5).fill(null);
+    document.getElementById('formulario').style.display = '';
+    document.getElementById('pantallaResumen').style.display = 'none';
+    mostrarPregunta();
+  };
+  </script>
+
+</body>
+</html>
+  
+</body>
+</html>
+
+

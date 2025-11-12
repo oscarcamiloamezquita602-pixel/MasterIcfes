@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Tipografía y mejoras visuales */
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0; /* <-- evitar espacios en blanco alrededor */
+      background-image: url('/Imagenes/Fondo pantalla.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+
+    .opcion-label:hover {
+      background: #dbeafe !important;
+      box-shadow: 0 4px 16px #2563eb33 !important;
+      border-color: #2563eb !important;
+    }
+    /* Pregunta: tarjeta más llamativa */
+    .pregunta-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f3f8ff 60%);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgba(2,6,23,0.10);
+      padding: 36px 22px;
+      max-width: 720px;
+      margin: 0 auto 26px auto;
+      border: 1px solid rgba(30,64,175,0.06);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .pregunta-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(2,6,23,0.12); }
+
+    .pregunta-texto {
+      font-size: 1.35rem;
+      color: #0b63d3;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 0.4px;
+    }
+
+    /* Opciones: diseño horizontal en desktop (si JS genera vertical, este CSS conserva) */
+    .opciones { display:flex; flex-direction:column; gap:14px; align-items:stretch; }
+
+    /* Etiqueta de opción (label) */
+    .opcion-label {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      padding:12px 16px;
+      border-radius:12px;
+      background: linear-gradient(90deg,#f8fbff 0%, #eef7ff 100%);
+      box-shadow: 0 6px 18px rgba(37,99,235,0.06);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s;
+      font-size: 1.06rem;
+      font-weight: 600;
+    }
+    .opcion-label:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(37,99,235,0.12);
+      background: linear-gradient(90deg,#e9f2ff 0%, #dbeafe 100%);
+      border-color: rgba(37,99,235,0.18);
+    }
+
+    /* Radio más grande y alineado */
+    .opcion-label input[type="radio"] {
+      width:22px;
+      height:22px;
+      accent-color: #2563eb;
+      transform: scale(1.05);
+    }
+
+    /* Estilo cuando input está seleccionado (usa selector hermano) */
+    .opcion-label input[type="radio"]:checked + span {
+      background: linear-gradient(90deg,#ecfdf5,#d1fae5);
+      color: #065f46;
+      padding:6px 10px;
+      border-radius:6px;
+      box-shadow: inset 0 4px 12px rgba(16,185,129,0.06);
+    }
+    .opcion-label input[type="radio"]:checked {
+      outline: none;
+    }
+    /* También resaltar toda la etiqueta si radio está checked */
+    .opcion-label input[type="radio"]:checked {
+      border-color: transparent;
+    }
+    .opcion-label input[type="radio"]:checked ~ * { /* fallback: resaltar contenido */
+      color: #065f46;
+    }
+
+    /* Imagen pregunta: aumentar contraste y tamaño en tarjeta */
+    .pregunta img.pregunta-img {
+      max-width: 360px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(2,6,23,0.08);
+      border: 2px solid rgba(30,64,175,0.06);
+    }
+
+    /* Resumen: tipografía y badges */
+    .resumen-card h2 { font-family: 'Poppins', sans-serif; font-weight:700; color:#0b63d3; }
+    .score-final { font-weight:700; color:#0b63d3; }
+
+    /* Nuevo: layout en dos columnas (texto a la izquierda, preguntas a la derecha) */
+    .layout-lectura {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+      justify-content: center;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 18px 36px 18px;
+    }
+    .lectura-col, .preguntas-col {
+      flex: 1 1 0;
+      min-width: 280px;
+      box-sizing: border-box;
+    }
+    .lectura-col .card {
+      margin: 0;
+      max-width: 100%;
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(2,6,23,0.06);
+    }
+    .preguntas-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    /* Asegurar que el formulario ocupe el ancho de la columna */
+    #formularioL3, #pantallaResumenL3 {
+      width: 100%;
+    }
+
+    /* Responsive: en pantallas pequeñas apilar verticalmente */
+    @media (max-width: 900px) {
+      .layout-lectura {
+        flex-direction: column;
+        padding: 12px;
+      }
+      .lectura-col, .preguntas-col { min-width: 100%; }
+      .lectura-col .card { padding: 18px; }
+    }
+
+    @media (min-width: 900px) {
+      /* en pantallas grandes mostrar la imagen y opciones en fila */
+      .pregunta.pregunta-flex { display:flex; align-items:center; gap:36px; }
+      .pregunta.pregunta-flex .opciones { gap:18px; }
+    }
+  </style>
+  <meta charset="UTF-8">
+  <title>Evaluacion 3 – MasterICFES</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header style="background-color:#1e40af; color:white; padding:20px 0; display:flex; justify-content:space-between; align-items:center; padding:15px 60px;">
+    <span class="logo" style="font-weight:bold; font-size:24px;">
+      <a href="../index.html" style="color:white; text-decoration:none;">MasterICFES</a>
+    </span>
+    <nav>
+      <a href="../Lecciones.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Lecciones</a>
+      <a href="../Evaluar.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Evaluación</a>
+      <a href="../Creditos.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Créditos</a>
+    </nav>
+  </header>
+  <main class="contenido">
+    <h1>Evaluacion 3: The Monarch Butterfly</h1>
+
+    <!-- Reemplazado: ahora el texto y las preguntas están en dos columnas -->
+    <div class="layout-lectura">
+      <div class="lectura-col">
+        <!-- Se mantiene el bloque de lectura dentro de la columna izquierda -->
+        <section class="card" style="max-width:100%; margin:0 0 32px 0;">
+          <p><strong>Reading:</strong></p>
+          <p>
+            This amazing butterfly is easily seen by its orange and black colors. Unfortunately, one of the last areas of the monarch butterfly may soon be gone. The place is in Pacific Grove, California. That town calls itself Butterfly U.S.A.
+          </p>
+          <p>
+            In this town, there is a woman who has a wild garden where the butterflies like to live. She wants to sell it to a building company that is interested in building homes, but the city doesn’t want her to do this, because the butterflies will not have a home. Instead, people from the town would like to make it a place just for butterflies, but they cannot do this because they don’t have money to pay for it.
+          </p>
+          <p>
+            Millions of butterflies have followed the same paths for thousands of years. They start their trip in Mexico and return to California to leave their eggs in the trees. They go to Pacific Grove to find the right temperature and stay warm.
+          </p>
+          <p>
+            The monarch butterfly is the symbol of Pacific Grove. Many people come to the city each year to see them. The money these visitors bring is very important for the town. Some people say that more butterflies used to come; not as many come now, so they think all of the new buildings will make the monarch butterflies disappear from this area.
+          </p>
+        </section>
+      </div>
+
+      <div class="preguntas-col">
+        <!-- Se mantiene el formulario y el contenedor de resumen en la columna derecha -->
+        <form id="formularioL3" style="max-width:100%; margin:0;">
+          <div id="enunciadoL3" style="font-size:1.15rem; color:#1e40af; font-weight:bold; margin-bottom:24px; text-align:center;">Lee el texto y responde cada pregunta. Marca la opción correcta según la información del texto.</div>
+          <div id="preguntaActualL3"></div>
+          <div id="botonesNavL3" style="margin-top:18px; text-align:center;"></div>
+        </form>
+        <div id="pantallaResumenL3" style="display:none;"></div>
+      </div>
+    </div>
+  </main>
+  <style>
+    /* Header: ocupa toda la parte superior sin espacios blancos */
+    header {
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 120;
+      background-color: #1e40af; /* Azul fuerte */
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-sizing: border-box;
+      padding: 14px 36px; /* control de padding */
+      box-shadow: 0 2px 12px rgba(30,64,175,0.10);
+      border-bottom: 3px solid rgba(37,99,235,0.12);
+    }
+    .logo { font-weight: bold; font-size: 24px; }
+    nav a { margin-left: 30px; text-decoration: none; color: white; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+  </style>
+  <script>
+    // Bloque de preguntas y lógica JS correctamente ubicado
+    const preguntasL3 = [
+      { texto: "1. In Pacific Grove there's a woman who", opciones: ["A. looks after butterflies.", "B. has a natural field.", "C. likes building houses."], correcta: 0 },
+      { texto: "2. People from hey city worry about the", opciones: ["A. size of buildings.", "B. money to pay bills.", "C. butterflies leaving town."], correcta: 2 },
+      { texto: "3. What have the butterflies been doing for a long time?", opciones: ["A. making the same journey", "B. leaving California", "C. visiting the city center"], correcta: 0 },
+      { texto: "4. For the butterfly to be able to leave its eggs, it must", opciones: ["A. have plants around.", "B. return to Mexico", "C. get very cold."], correcta: 0 },
+      { texto: "5. Butterflies chose to stay in Pacific Grove because", opciones: ["A. it's beautiful.", "B. it has good weather.", "C. it's called Butterfly USA."], correcta: 1 },
+      { texto: "6. The number of butterflies in the city is now", opciones: ["A. less than before.", "B. the same as before.", "C. larger than before."], correcta: 0 },
+      { texto: "7. People think the new construction will", opciones: ["A. make butterflies sick.", "B. make butterflies move.", "C. make butterflies die."], correcta: 1 }
+    ];
+
+    let ordenL3 = [];
+    let respuestasL3 = [];
+    let actualL3 = 0;
+
+    function mezclarOrdenL3() {
+      ordenL3 = Array.from({length: preguntasL3.length}, (_, i) => i);
+      for (let i = ordenL3.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ordenL3[i], ordenL3[j]] = [ordenL3[j], ordenL3[i]];
+      }
+    }
+
+    function mostrarPreguntaL3() {
+      const idx = ordenL3[actualL3];
+      const pregunta = preguntasL3[idx];
+      const cont = document.getElementById('preguntaActualL3');
+      let html = `<div class='pregunta-card' style="background:#f8fafc; border-radius:18px; box-shadow:0 2px 16px #1e40af22; padding:32px 18px; max-width:600px; margin:0 auto 24px auto; animation:fadein 0.7s;">
+        <div class='pregunta-texto' style="font-size:1.25em; color:#1e40af; font-weight:bold; margin-bottom:18px; text-align:center; letter-spacing:0.5px;">${pregunta.texto}</div>
+        <div class='opciones' style="display:flex; flex-direction:column; gap:16px; align-items:stretch;">`;
+      pregunta.opciones.forEach((op, i) => {
+        const checked = respuestasL3[actualL3] === i ? 'checked' : '';
+        html += `<label class='opcion-label' style="background:#e0e7ff; border-radius:10px; padding:14px 18px; font-size:1.08em; font-weight:500; cursor:pointer; box-shadow:0 2px 8px #2563eb22; display:flex; align-items:center; gap:12px; transition:background 0.2s, box-shadow 0.2s; border:2px solid transparent; ${checked ? 'background:#d1fae5; border-color:#16a34a; box-shadow:0 4px 16px #16a34a33;' : ''}">
+          <input type='radio' name='opcionL3' value='${i}' style="accent-color:#2563eb; width:22px; height:22px; margin-right:10px;" ${checked}>
+          <span>${op}</span>
+        </label>`;
+      });
+      html += '</div></div>';
+      cont.innerHTML = html;
+    }
+
+    function mostrarBotonesL3() {
+      const nav = document.getElementById('botonesNavL3');
+      let html = '';
+      if (actualL3 > 0) {
+        html += `<button type='button' class='button' onclick='anteriorL3()' style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:12px 32px; font-size:1.1em; font-weight:bold; cursor:pointer; margin:0 8px; box-shadow:0 2px 8px #2563eb33; transition:background 0.2s;">⬅️ Anterior</button> `;
+      }
+      if (actualL3 < preguntasL3.length - 1) {
+        html += `<button type='button' class='button' onclick='siguienteL3()' style="background:#2563eb; color:#fff; border:none; border-radius:8px; padding:12px 32px; font-size:1.1em; font-weight:bold; cursor:pointer; margin:0 8px; box-shadow:0 2px 8px #2563eb33; transition:background 0.2s;">Siguiente ➡️</button>`;
+      } else {
+        html += `<button type='button' class='button' onclick='finalizarL3()' style="background:linear-gradient(90deg,#16a34a 60%,#2563eb 100%); color:#fff; border:none; border-radius:8px; padding:12px 32px; font-size:1.1em; font-weight:bold; cursor:pointer; margin:0 8px; box-shadow:0 2px 8px #16a34a33; transition:background 0.2s;">Finalizar ✅</button>`;
+      }
+	  nav.innerHTML = html;
+    }
+
+    function guardarRespuestaL3() {
+      const opciones = document.getElementsByName('opcionL3');
+      for (let i = 0; i < opciones.length; i++) {
+        if (opciones[i].checked) {
+          respuestasL3[actualL3] = parseInt(opciones[i].value);
+          return;
+        }
+      }
+      respuestasL3[actualL3] = undefined;
+    }
+
+    function siguienteL3() {
+      guardarRespuestaL3();
+      if (typeof respuestasL3[actualL3] === 'undefined') {
+        alert('Por favor selecciona una opción.');
+        return;
+      }
+      actualL3++;
+      mostrarPreguntaL3();
+      mostrarBotonesL3();
+    }
+
+    function anteriorL3() {
+      guardarRespuestaL3();
+      actualL3--;
+      mostrarPreguntaL3();
+      mostrarBotonesL3();
+    }
+
+    function finalizarL3() {
+      guardarRespuestaL3();
+      if (typeof respuestasL3[actualL3] === 'undefined') {
+        alert('Por favor selecciona una opción.');
+        return;
+      }
+      mostrarResumenL3();
+    }
+
+    function mostrarResumenL3() {
+      document.getElementById('formularioL3').style.display = 'none';
+      const resumen = document.getElementById('pantallaResumenL3');
+      let correctas = 0;
+      let html = `<div class='resumen-card' style="background:#f8fafc; border-radius:18px; box-shadow:0 2px 16px #1e40af22; padding:32px 18px; max-width:700px; margin:0 auto;">
+        <h2 style="color:#1e40af; margin-bottom:18px;">¡Resumen de tu práctica!</h2>
+        <ul style='text-align:left; padding:0; list-style:none;'>`;
+      preguntasL3.forEach((preg, i) => {
+        const idx = ordenL3[i];
+        const esCorrecta = respuestasL3[i] === preguntasL3[idx].correcta;
+        if (esCorrecta) correctas++;
+        let respuestaUsuario = typeof respuestasL3[i] !== 'undefined' ? preg.opciones[respuestasL3[i]] : 'Sin responder';
+        html += `<li style="margin-bottom:22px; background:${esCorrecta ? '#e0ffe7' : '#fee2e2'}; border-left:8px solid ${esCorrecta ? '#16a34a' : '#dc2626'}; border-radius:10px; padding:16px 18px;">
+          <div style="font-weight:bold; color:#1e293b; margin-bottom:8px;">${preg.texto}</div>
+          <div style="margin-bottom:6px;">Tu respuesta: <span style='color:${esCorrecta ? '#16a34a' : '#dc2626'}; font-weight:bold;'>${respuestaUsuario} ${esCorrecta ? '✔️' : '❌'}</span></div>`;
+        if (!esCorrecta) {
+          html += `<div style="margin-bottom:6px;">Respuesta correcta: <span style='color:#2563eb; font-weight:bold;'>${preg.opciones[preguntasL3[idx].correcta]} ✔️</span></div>`;
+        }
+        html += `</li>`;
+      });
+      html += `</ul><div class='score-final' style="margin-top:18px; font-size:1.2em;">Puntaje: <span style='color:#1e40af; font-size:1.4em; font-weight:bold;'>${correctas} / ${preguntasL3.length}</span></div>`;
+      html += `<div style="text-align:center; margin: 20px 0;">
+        <a href="Evaluacion 4.html" style="display:inline-block; background:linear-gradient(90deg,#16a34a 60%,#2563eb 100%); color:#fff; border-radius:8px; padding:12px 32px; font-size:1.1em; font-weight:bold; text-decoration:none; cursor:pointer; box-shadow:0 2px 8px #16a34a33;">
+          Avanzar a Evaluación 4 ➡️
+        </a>
+      </div></div>`;
+      resumen.innerHTML = html;
+      resumen.style.display = 'block';
+    }
+
+    function reiniciarL3() {
+      mezclarOrdenL3();
+      respuestasL3 = [];
+      actualL3 = 0;
+      document.getElementById('pantallaResumenL3').style.display = 'none';
+      document.getElementById('formularioL3').style.display = 'block';
+      mostrarPreguntaL3();
+      mostrarBotonesL3();
+    }
+
+    // Inicializar
+    mezclarOrdenL3();
+    mostrarPreguntaL3();
+    mostrarBotonesL3();
+  </script>
+
+  <script>
+    const PREGUNTAS = [
+      { texto: "74. In Pacific Grove there’s a woman who …", opciones: ["A. looks after butterflies", "B. has a natural field", "C. likes building houses"], correcta: 0 },
+      { texto: "75. People from the city worry about the …", opciones: ["A. size of buildings", "B. money to pay bills", "C. butterflies leaving town"], correcta: 2 },
+      { texto: "76. What have the butterflies been doing for a long time?", opciones: ["A. making the same journey", "B. leaving California", "C. visiting the city center"], correcta: 0 },
+      { texto: "77. For the butterfly to be able to leave its eggs, it must …", opciones: ["A. have plants around", "B. return to Mexico", "C. get very cold"], correcta: 0 },
+      { texto: "78. Butterflies chose to stay in Pacific Grove because …", opciones: ["A. it’s beautiful", "B. it has good weather", "C. it’s called Butterfly USA"], correcta: 1 },
+      { texto: "79. The number of butterflies in the city is now …", opciones: ["A. less than before", "B. the same as before", "C. larger than before"], correcta: 0 },
+      { texto: "80. People think the new construction will …", opciones: ["A. make butterflies sick", "B. make butterflies move", "C. make butterflies die"], correcta: 1 }
+    ];
+  </script>
+  <script src="../js/leccion.js"></script>
+</body>
+</html>
+
+
+
+
+

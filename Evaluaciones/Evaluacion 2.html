@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="/css/estilo.css">
+<link rel="stylesheet" href="/css/estilos.css">
+  <meta charset="UTF-8">
+  <title>Evaluacion 2 - MasterICFES</title>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('/Imagenes/Fondo pantalla.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    header {
+      background-color: #1e40af;
+      color: white;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header .logo a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.5rem;
+    }
+    header nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: bold;
+    }
+    .contenido {
+      padding: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .texto-e-imagen {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .texto-leccion {
+      width: 56%;              
+      padding: 1rem 1rem 1rem 0; 
+      box-sizing: border-box;
+      font-size: 1.05rem;           
+      line-height: 1.6;
+      color: #0f172a;
+    }
+
+    .zona-preguntas {
+      width: 44%;                 
+      padding: 1rem 0 1rem 1rem;   
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    
+    .pregunta-horizontal {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(180deg,#ffffff 0%, #f3f6ff 100%);
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid rgba(30,64,175,0.06);
+      transition: transform .12s ease, box-shadow .12s ease;
+      min-height: 74px;
+    }
+    .pregunta-horizontal:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(2,6,23,0.06); }
+
+    .pregunta-horizontal .numero-pregunta {
+      width: 56px;
+      min-width:56px;
+      text-align: center;
+      font-weight: 800;
+      color: #1e40af;
+      font-size: 1.05rem;
+      padding-top: 6px;
+    }
+
+    
+    .pregunta-horizontal .opciones {
+      flex: 1;
+      display: flex;
+      flex-direction: row; 
+      gap: 10px;
+      align-items: stretch;
+    }
+    .pregunta-horizontal .opciones label {
+      flex: 1 1 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 8px;
+      background: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      border: 1px solid transparent;
+      text-align: center;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .pregunta-horizontal .opciones label:hover {
+      background: #e9f0ff;
+      border-color: rgba(37,99,235,0.08);
+    }
+    .pregunta-horizontal .opciones label.seleccionada {
+      background: linear-gradient(90deg,#e0e7ff,#dbeafe);
+      color: #062a66;
+      border-color: rgba(37,99,235,0.18);
+      box-shadow: inset 0 4px 12px rgba(37,99,235,0.06);
+    }
+    .pregunta-horizontal .opciones input[type="radio"] { transform: scale(1.05); }
+
+    @media (max-width: 900px) {
+      .texto-e-imagen { flex-direction: column; }
+      .texto-leccion, .zona-preguntas { width: 100%; padding: 0; }
+      
+      .pregunta-horizontal { flex-direction: row; }
+      .pregunta-horizontal .opciones { flex-direction: column; gap: 8px; }
+      .pregunta-horizontal .opciones label { justify-content: flex-start; }
+    }
+
+    
+    /* Estilos mejorados y llamativos para el panel de resultados */
+    .resultado-panel {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 60px rgba(37,99,235,0.25);
+      border: 3px solid rgba(37,99,235,0.2);
+      margin-top: 32px;
+      animation: slideIn 0.6s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .resumen-counts {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .badge:hover {
+      transform: translateY(-4px) scale(1.05);
+    }
+    .badge.ok {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 12px 36px rgba(16,185,129,0.4);
+    }
+    .badge.bad {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 12px 36px rgba(239,68,68,0.4);
+    }
+    .detalle-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .detalle-item {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeInUp 0.5s ease-out backwards;
+    }
+    .detalle-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detalle-item.correcta {
+      border-left: 10px solid #10b981;
+      background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 100%);
+    }
+    .detalle-item.incorrecta {
+      border-left: 10px solid #ef4444;
+      background: linear-gradient(90deg, #fee2e2 0%, #ffffff 100%);
+    }
+    .detalle-item .meta {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .detalle-item .detalles {
+      color: #475569;
+      font-size: 1rem;
+      text-align: right;
+      font-weight: 600;
+      flex: 1;
+    }
+    .detalle-item .detalles strong {
+      color: #1e293b;
+      font-size: 1.05rem;
+    }
+    .detalle-item.correcta .meta::before {
+      content: "✅";
+      font-size: 2rem;
+      animation: bounce 0.6s ease-in-out;
+    }
+    .detalle-item.incorrecta .meta::before {
+      content: "❌";
+      font-size: 2rem;
+      animation: shake 0.5s ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    
+    @media (max-width: 900px) {
+      .detalle-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .detalle-item .detalles {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header style="background-color:#1e40af; color:white; padding:20px 0; display:flex; justify-content:space-between; align-items:center; padding:15px 60px;">
+    <span class="logo" style="font-weight:bold; font-size:24px;">
+      <a href="../index.html" style="color:white; text-decoration:none;">MasterICFES</a>
+    </span>
+    <nav>
+      <a href="../Lecciones.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Lecciones</a>
+      <a href="../Evaluar.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Evaluación</a>
+      <a href="../Creditos.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Créditos</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Lección 2: Completa el texto</h1>
+    <section class="lectura">
+      <div class="texto-e-imagen">
+        <div class="texto-leccion">
+          <h2>Green Cards</h2>
+          <p>
+            A green card shows that someone <strong><u>___0___</u></strong> is not from the USA can live work there. At first,
+            the cards were green. <strong><u>___1___</u></strong> they have also been pink and blue. <strong><u>___2___</u></strong> May 2010,
+            they were changed and they are green again. They <strong><u>___3___</u></strong> the person's name, birth date
+            an photograph. Green cards help permanent residents <strong><u>___4___</u></strong> get a job and a driver's license.
+          </p>
+          <p>
+            Permanent residents that are 18 or <strong><u>___5___</u></strong> need to have the green card in <strong><u>___6___</u></strong> possession for 10 years before they
+            have to get a new one. With the card, permanent residents can return to the United States after a trip outside only <strong><u>___7___</u></strong>
+            they return in less than a year. They stop using the card when they move permanently to <strong><u>___8___</u></strong> country.
+          </p>
+        </div>
+
+        <form id="formularioLeccion" class="zona-preguntas">
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">0.</span>
+            <div class="opciones">
+              <div style="font-weight:600; background:#e0e7ff; padding:8px 12px; border-radius:8px;">Ejemplo: <b>A. who</b></div>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">1.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p1" value="a"> so </label>
+              <label><input type="radio" name="p1" value="b"> but </label>
+              <label><input type="radio" name="p1" value="c"> or </label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">2.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p2" value="a"> In </label>
+              <label><input type="radio" name="p2" value="b"> At </label>
+              <label><input type="radio" name="p2" value="c"> On </label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">3.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p3" value="a"> includes </label>
+              <label><input type="radio" name="p3" value="b"> including </label>
+              <label><input type="radio" name="p3" value="c"> include</label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">4.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p4" value="a"> to </label>
+              <label><input type="radio" name="p4" value="b"> by </label>
+              <label><input type="radio" name="p4" value="c"> for </label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">5.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p5" value="a"> old </label>
+              <label><input type="radio" name="p5" value="b"> older </label>
+              <label><input type="radio" name="p5" value="c"> oldest </label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">6.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p6" value="a"> their </label>
+              <label><input type="radio" name="p6" value="b"> our </label>
+              <label><input type="radio" name="p6" value="c"> your </label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">7.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p7" value="a"> even </label>
+              <label><input type="radio" name="p7" value="b"> if </label>
+              <label><input type="radio" name="p7" value="c"> as </label>
+            </div>
+          </div>
+
+          
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">8.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p8" value="a"> either </label>
+              <label><input type="radio" name="p8" value="b"> both </label>
+              <label><input type="radio" name="p8" value="c"> another </label>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+            <button class="btn-nav enabled" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <div id="resultado"></div>
+  </main>
+
+  <style>
+    .btn-nav {
+      padding: 0.7rem 2rem;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-right: 0.5rem;
+      transition: box-shadow 0.3s, background 0.3s, transform 0.2s;
+      opacity: 1;
+      box-shadow: none;
+      outline: none;
+    }
+    .btn-nav:disabled {
+      background-color: #b3d1f7;
+      color: #fff;
+      cursor: not-allowed;
+      opacity: 0.7;
+      box-shadow: none;
+      transform: scale(1);
+    }
+    .btn-nav.enabled {
+      box-shadow: 0 0 18px #007BFF, 0 0 8px #90cdf4;
+      background-color: #0056b3;
+      font-weight: bold;
+      opacity: 1;
+      transform: scale(1.08);
+      animation: pulse 0.7s;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0px #007BFF; }
+      50% { box-shadow: 0 0 18px #007BFF, 0 0 8px #90cdf4; }
+      100% { box-shadow: 0 0 0px #007BFF; }
+    }
+    /* --- Barra superior moderna --- */
+    .barra-nueva {
+      background: linear-gradient(90deg, #1e40af 70%, #2563eb 100%);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 40px 14px 32px;
+      box-shadow: 0 2px 16px #1e40af22;
+      border-bottom: 3px solid #2563eb;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .barra-logo a {
+      color: #fff;
+      font-size: 1.7rem;
+      font-weight: bold;
+      text-decoration: none;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+    .barra-logo a:hover {
+      color: #dbeafe;
+      text-shadow: 0 2px 8px #2563eb55;
+    }
+    .barra-icfes {
+      font-size: 1.7em;
+      margin-right: 2px;
+    }
+    .barra-nav {
+      display: flex;
+      gap: 18px;
+    }
+    .barra-nav a {
+      color: #fff;
+      background: rgba(37,99,235,0.10);
+      border-radius: 8px;
+      padding: 8px 22px;
+      font-size: 1.08rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px #1e40af11;
+      border: 2px solid transparent;
+    }
+    .barra-nav a:hover {
+      background: #dbeafe;
+      color: #1e40af;
+      border-color: #2563eb;
+      box-shadow: 0 4px 16px #2563eb33;
+    }
+    @media (max-width: 700px) {
+      .barra-nueva {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 10px;
+      }
+      .barra-logo a {
+        font-size: 1.2rem;
+      }
+      .barra-nav {
+        gap: 8px;
+        width: 100%;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .barra-nav a {
+        font-size: 0.98rem;
+        padding: 7px 10px;
+      }
+    }
+    /* --- Fin barra superior --- */
+  </style>
+
+  <script>
+    // Respuestas correctas (preguntas 1..8)
+    const respuestasCorrectas = {
+      p1: "b", // But
+      p2: "c", // On
+      p3: "c", // Include
+      p4: "a", // to
+      p5: "b", // older
+      p6: "a", // their
+      p7: "b", // if
+      p8: "c"  // another
+    };
+
+    // marcar visualmente la opción seleccionada
+    function activarSeleccionVisual() {
+      document.querySelectorAll('#formularioLeccion input[type="radio"]').forEach(input => {
+        input.addEventListener('change', () => {
+          const nombre = input.name;
+          document.querySelectorAll('input[name="' + nombre + '"]').forEach(i => {
+            const lab = i.closest('label');
+            if (lab) lab.classList.remove('seleccionada');
+          });
+          const labSel = input.closest('label');
+          if (labSel) labSel.classList.add('seleccionada');
+        });
+      });
+    }
+
+    // construir y mostrar resumen visual
+    document.getElementById('formularioLeccion').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let correctas = 0, incorrectas = 0;
+      const detalles = [];
+      for (let i = 1; i <= 8; i++) {
+        const nombre = 'p' + i;
+        const seleccionElem = document.querySelector('input[name="' + nombre + '"]:checked');
+        const correctaValor = respuestasCorrectas[nombre];
+        const correctaElem = Array.from(document.querySelectorAll('input[name="' + nombre + '"]'))
+                                .find(x => x.value === correctaValor);
+        const textoCorrecta = correctaElem ? correctaElem.closest('label').textContent.trim() : '—';
+        if (!seleccionElem) {
+          incorrectas++;
+          detalles.push({ i, estado: 'sin-responder', user: 'Sin responder', correcta: textoCorrecta });
+          continue;
+        }
+        const textoUsuario = seleccionElem.closest('label').textContent.trim();
+        if (seleccionElem.value === correctaValor) {
+          correctas++;
+          detalles.push({ i, estado: 'correcta', user: textoUsuario, correcta: textoCorrecta });
+        } else {
+          incorrectas++;
+          detalles.push({ i, estado: 'incorrecta', user: textoUsuario, correcta: textoCorrecta });
+        }
+      }
+
+      const htmlDetalle = detalles.map((d, idx) => {
+        const clase = d.estado === 'correcta' ? 'correcta' : (d.estado === 'incorrecta' ? 'incorrecta' : '');
+        const estadoLabel = d.estado === 'correcta' ? 'Correcta' : (d.estado === 'incorrecta' ? 'Incorrecta' : 'Sin responder');
+        return `<div class="detalle-item ${clase}" style="animation-delay: ${idx * 0.08}s;">
+                  <div class="meta">Pregunta ${d.i} · ${estadoLabel}</div>
+                  <div class="detalles">
+                    <div>Tu respuesta: <strong>${d.user}</strong></div>
+                    <div>Correcta: <strong>${d.correcta}</strong></div>
+                  </div>
+                </div>`;
+      }).join('');
+
+      document.getElementById('resultado').innerHTML = `
+        <div class="resultado-panel">
+          <div style="text-align:center;margin-bottom:18px;">
+            <h2 style="margin:0;color:#0b63d3;font-size:2.5rem;font-weight:900;text-shadow:0 4px 12px rgba(11,99,211,0.2);">🎉 Resultados 🎉</h2>
+          </div>
+          <div class="resumen-counts">
+            <div class="badge ok">✅ Correctas: ${correctas}</div>
+            <div class="badge bad">❌ Incorrectas: ${incorrectas}</div>
+          </div>
+          <div class="detalle-list">${htmlDetalle}</div>
+          <div style="text-align: center; margin: 30px 0;">
+            <button onclick="location.href='../Evaluar.html'" style="
+              padding: 15px 30px;
+              font-size: 18px;
+              font-weight: bold;
+              background: linear-gradient(90deg, #2563eb 60%, #1e40af 100%);
+              color: white;
+              border: none;
+              border-radius: 12px;
+              cursor: pointer;
+              box-shadow: 0 4px 16px rgba(30,64,175,0.3);
+              transition: transform 0.2s, box-shadow 0.2s;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(30,64,175,0.4)'" 
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(30,64,175,0.3)'">
+              🔄 Hacer otra evaluación
+            </button>
+          </div>
+        </div>
+      `;
+      // ocultar formulario, el bloque de texto y el título para que solo se vean las respuestas
+      const formulario = document.getElementById('formularioLeccion');
+      if (formulario) formulario.style.display = 'none';
+      const textoLeccionHide = document.querySelector('.texto-leccion');
+      if (textoLeccionHide) textoLeccionHide.style.display = 'none'; /* mantener ocultado tras enviar */
+      const titulo = document.querySelector('main.contenido h1');
+      if (titulo) titulo.style.display = 'none';
+      // mostrar resultados y desplazar
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+
+    // inicializar comportamiento visual al cargar
+    document.addEventListener('DOMContentLoaded', () => activarSeleccionVisual());
+  </script>
+</body>
+</html>

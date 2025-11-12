@@ -1,0 +1,82 @@
+/* Estilos generales del cuerpo */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f5f5;
+  text-align: center;
+}
+
+/* Encabezado principal */
+header {
+  background-color: #1e40af; /* Azul fuerte */
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+}
+
+/* Logo como enlace */
+.logo a {
+  text-decoration: none;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  display: block;
+  cursor: pointer;
+}
+
+.logo a:hover {
+  text-decoration: underline;
+  color: #dbeafe; /* Azul clarito al pasar el mouse */
+}
+
+/* Menú de navegación */
+nav a {
+  margin-left: 30px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #dbeafe; /* Color más claro al pasar el mouse */
+}
+
+/* Sección principal */
+.contenido {
+  margin-top: 100px;
+}
+
+/* Título principal */
+h1 {
+  font-size: 36px;
+  color: #1e293b;
+}
+
+/* Descripción */
+p {
+  font-size: 18px;
+  color: #4b5563;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+/* Botón principal */
+button {
+  padding: 12px 30px;
+  font-size: 16px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}

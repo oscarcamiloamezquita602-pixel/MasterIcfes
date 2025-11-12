@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Lección 4 - MasterICFES</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background-image: url('/Imagenes/Fondo pantalla.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    header {
+      background-color: #1e40af;
+      color: white;
+      padding: 15px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-weight: bold; font-size: 24px; }
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+    .contenido {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #1e40af;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      font-weight: 800;
+    }
+    .leccion-layout {
+      display: flex;
+      gap: 40px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 12px 40px rgba(30, 64, 175, 0.15);
+    }
+    .video-col {
+      flex: 1 1 45%;
+      min-width: 300px;
+    }
+    .video-container {
+      position: relative;
+      padding-bottom: 177.78%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+      background: #000;
+    }
+    .video-container iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .explicacion-col {
+      flex: 1 1 55%;
+      min-width: 300px;
+    }
+    .explicacion-col h2 {
+      color: #1e40af;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .explicacion-col p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #475569;
+      margin-bottom: 24px;
+    }
+    .ejemplos {
+      margin-top: 30px;
+    }
+    .ejemplos h3 {
+      color: #2563eb;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .ejemplo-item {
+      background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+      border-left: 6px solid #2563eb;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .ejemplo-item:hover {
+      transform: translateX(8px);
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
+    }
+    .ejemplo-item strong {
+      color: #1e40af;
+      font-size: 1.1rem;
+    }
+    .ejemplo-item p {
+      margin: 8px 0 0 0;
+      color: #1e293b;
+    }
+    @media (max-width: 900px) {
+      .leccion-layout {
+        flex-direction: column;
+      }
+      .video-container {
+        padding-bottom: 56.25%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header style="background-color:#1e40af; color:white; padding:20px 0; display:flex; justify-content:space-between; align-items:center; padding:15px 60px;">
+    <span class="logo" style="font-weight:bold; font-size:24px;">
+      <a href="../index.html" style="color:white; text-decoration:none;">MasterICFES</a>
+    </span>
+    <nav>
+      <a href="../Lecciones.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Lecciones</a>
+      <a href="../Evaluar.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Evaluación</a>
+      <a href="../Creditos.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Créditos</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>⚽ Lección 4: Football World Cup</h1>
+    
+    <div class="leccion-layout">
+      <div class="video-col">
+        <div class="video-container">
+          <iframe width="520" height="1080" src="C:\Mastericfes\Lecciones\Videos\Video 1.mp4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div class="explicacion-col">
+        <h2>📚 Explicación</h2>
+        <p>
+          En esta lección completarás un texto sobre la Copa Mundial de Fútbol eligiendo las palabras correctas entre 4 opciones. 
+          Practicarás gramática avanzada, uso de conectores, tiempos verbales y vocabulario contextual. 
+          Este ejercicio es similar al formato del examen ICFES y te prepara para responder con precisión.
+        </p>
+
+        <div class="ejemplos">
+          <h3>✨ Ejemplos prácticos:</h3>
+          
+          <div class="ejemplo-item">
+            <strong>Ejemplo 1:</strong>
+            <p>
+              "It takes ___ every four years." <br>
+              Opciones: (A) talks  (B) tells  (C) place  (D) argues <br>
+              <em>Respuesta correcta: C) place</em> → "takes place" significa "se lleva a cabo".
+            </p>
+          </div>
+
+          <div class="ejemplo-item">
+            <strong>Ejemplo 2:</strong>
+            <p>
+              "Teams ___ for a month." <br>
+              Opciones: (A) fight  (B) compete  (C) walk  (D) race <br>
+              <em>Respuesta correcta: B) compete</em> → Los equipos "compiten" en el torneo.
+            </p>
+          </div>
+
+          <div class="ejemplo-item">
+            <strong>Ejemplo 3:</strong>
+            <p>
+              "The competition, ___ has been interrupted only by World War II..." <br>
+              Opciones: (A) when  (B) where  (C) which  (D) who <br>
+              <em>Respuesta correcta: C) which</em> → Pronombre relativo para objetos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

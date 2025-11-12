@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Evaluacion 4 – MasterICFES</title>
+  <link rel="stylesheet" href="/css/estilo.css">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <style>
+    body {
+      margin: 0;
+      background-image: url('/Imagenes/Fondo pantalla.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .zona-lectura {
+      min-width: 350px;
+      max-width: 420px;
+      font-size: 1.25em;
+      line-height: 1.7;
+      margin-right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    @media (max-width: 900px) {
+      .zona-lectura {
+        max-width: 100%;
+        min-width: unset;
+        margin-right: 0;
+      }
+    }
+
+    /* --- HEADER y navegación copiados exactamente desde index.html --- */
+    header {
+      background-color: #1e40af; /* Azul fuerte */
+      color: white;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 24px;
+    }
+
+    nav a {
+      margin-left: 30px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+    /* --- fin header copiado --- */
+
+    /* Nuevos estilos llamativos para Evaluacion 4 */
+    .zona-preguntas {
+      background: linear-gradient(180deg,#ffffffcc,#f0f9ffcc);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(37,99,235,0.12);
+      border: 1px solid rgba(37,99,235,0.12);
+    }
+    .pregunta-horizontal {
+      transition: transform .18s, box-shadow .18s, background .18s;
+      background: linear-gradient(180deg,#ffffff 0%, #fbfdff 100%);
+    }
+    .pregunta-horizontal:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(37,99,235,0.12);
+      background: linear-gradient(90deg,#eef2ff,#fff);
+    }
+    .pregunta-horizontal .opciones {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      align-items: stretch;
+      flex-wrap: wrap; /* permite que las opciones bajen de línea si no caben */
+    }
+    .pregunta-horizontal .opciones label {
+      flex: 1 1 0; /* repartir espacio entre opciones */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-weight: 700;
+      border: 1px solid transparent;
+      text-align: center;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+    .pregunta-horizontal .opciones label:hover {
+      background: linear-gradient(90deg,#e6f0ff,#dbeafe);
+      color:#1e3a8a;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(37,99,235,0.08);
+    }
+    .pregunta-horizontal .opciones input[type="radio"] {
+      transform: scale(1.15);
+      accent-color: #2563eb;
+    }
+    .btn-nav {
+      background: linear-gradient(90deg,#2563eb,#16a34a);
+      color: #fff;
+      border-radius: 10px;
+      padding: 10px 18px;
+      border: none;
+      box-shadow: 0 12px 30px rgba(37,99,235,0.18);
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn-nav:hover { transform: translateY(-4px); box-shadow: 0 24px 40px rgba(37,99,235,0.2); }
+    .numero-pregunta { font-size:1.1rem; color:#0b63d3; font-weight:800; }
+
+    /* Responsive: en pantallas pequeñas apilar verticalmente */
+    @media (max-width: 900px) {
+      .pregunta-horizontal .opciones {
+        flex-direction: column;
+        gap: 8px;
+      }
+      .pregunta-horizontal .opciones label {
+        justify-content: flex-start;
+        white-space: normal;
+      }
+    }
+
+    /* Estilos mejorados y llamativos para el panel de resultados */
+    .resultado-panel {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 20px 60px rgba(37,99,235,0.25);
+      border: 3px solid rgba(37,99,235,0.2);
+      margin-top: 32px;
+      animation: slideIn 0.6s ease-out;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .resumen-counts {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 16px 32px;
+      border-radius: 16px;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #fff;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .badge:hover {
+      transform: translateY(-4px) scale(1.05);
+    }
+    .badge.ok {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 12px 36px rgba(16,185,129,0.4);
+    }
+    .badge.bad {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 12px 36px rgba(239,68,68,0.4);
+    }
+    .detalle-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .detalle-item {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      animation: fadeInUp 0.5s ease-out backwards;
+    }
+    .detalle-item:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detalle-item.correcta {
+      border-left: 10px solid #10b981;
+      background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 100%);
+    }
+    .detalle-item.incorrecta {
+      border-left: 10px solid #ef4444;
+      background: linear-gradient(90deg, #fee2e2 0%, #ffffff 100%);
+    }
+    .detalle-item .meta {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .detalle-item .detalles {
+      color: #475569;
+      font-size: 1rem;
+      text-align: right;
+      font-weight: 600;
+      flex: 1;
+    }
+    .detalle-item .detalles strong {
+      color: #1e293b;
+      font-size: 1.05rem;
+    }
+    /* Iconos grandes para estado */
+    .detalle-item.correcta .meta::before {
+      content: "✅";
+      font-size: 2rem;
+      animation: bounce 0.6s ease-in-out;
+    }
+    .detalle-item.incorrecta .meta::before {
+      content: "❌";
+      font-size: 2rem;
+      animation: shake 0.5s ease-in-out;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    
+    @media (max-width: 900px) {
+      .detalle-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .detalle-item .detalles {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header style="background-color:#1e40af; color:white; padding:20px 0; display:flex; justify-content:space-between; align-items:center; padding:15px 60px;">
+    <span class="logo" style="font-weight:bold; font-size:24px;">
+      <a href="../index.html" style="color:white; text-decoration:none;">MasterICFES</a>
+    </span>
+    <nav>
+      <a href="../Lecciones.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Lecciones</a>
+      <a href="../Evaluar.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Evaluación</a>
+      <a href="../Creditos.html" style="margin-left:30px; text-decoration:none; color:white; font-weight:bold;">Créditos</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+    <h1>Lección 4: Football World Cup</h1>
+    <section class="lectura">
+      <div class="texto-e-imagen" style="display:flex; gap:1.25rem; align-items:flex-start;">
+        <div class="zona-lectura" style="flex:0 0 56%; box-sizing:border-box;">
+          <div class="texto-leccion">
+            <h2>FOOTBALL WORLD CUP</h2>
+            <p>
+              One of the most famous <strong><u>____(0)____</u></strong> in sport is the FIFA World Cup. 
+              It takes <strong><u>___1___</u></strong> every four years in a different location, much like the Olympics. 
+              Indeed, there is some research that <strong><u>___2___</u></strong> the World Cup creates as much international interest as the Olympics <strong><u>___3___</u></strong>. 
+              Teams from around the world <strong><u>___4___</u></strong> for a month. 
+              The same country rarely <strong><u>___5___</u></strong> two years in a row. 
+              The competition, <strong><u>___6___</u></strong> has been interrupted only by World War II, makes athletes feel proud of their nation because it has created <strong><u>___7___</u></strong> feelings of national belonging.
+            </p>
+            <p>
+              There have even been wars between countries stopped until the teams knew whether or not they had qualified. 
+              For fans, football <strong><u>___8___</u></strong> far more than a simple sport. 
+              It is a way to prove their country's importance <strong><u>___9___</u></strong> sport. 
+              The popularity of football hasn't decreased over the decades <strong><u>___10___</u></strong> it is still the king of sports.
+            </p>
+          </div>
+        </div>
+
+        <form id="formularioLeccion" class="zona-preguntas" style="flex:1 1 44%; box-sizing:border-box;">
+          <!-- Ejemplo (0) -->
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">0.</span>
+            <div class="opciones">
+              <div style="font-weight:600; background:#e0e7ff; padding:8px 12px; border-radius:8px;">Ejemplo: <b>A. events</b></div>
+            </div>
+          </div>
+
+          <!-- Preguntas 1 - 10 (antes 81-90) -->
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">1.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p1" value="a"> part</label>
+              <label><input type="radio" name="p1" value="b"> position</label>
+              <label><input type="radio" name="p1" value="c"> time</label>
+              <label><input type="radio" name="p1" value="d"> place</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">2.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p2" value="a"> talks</label>
+              <label><input type="radio" name="p2" value="b"> tells</label>
+              <label><input type="radio" name="p2" value="c"> speaks</label>
+              <label><input type="radio" name="p2" value="d"> argues</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">3.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p3" value="a"> may</label>
+              <label><input type="radio" name="p3" value="b"> are</label>
+              <label><input type="radio" name="p3" value="c"> do</label>
+              <label><input type="radio" name="p3" value="d"> will</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">4.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p4" value="a"> fight</label>
+              <label><input type="radio" name="p4" value="b"> compete</label>
+              <label><input type="radio" name="p4" value="c"> walk</label>
+              <label><input type="radio" name="p4" value="d"> race</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">5.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p5" value="a"> wins</label>
+              <label><input type="radio" name="p5" value="b"> gains</label>
+              <label><input type="radio" name="p5" value="c"> earns</label>
+              <label><input type="radio" name="p5" value="d"> gets</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">6.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p6" value="a"> when</label>
+              <label><input type="radio" name="p6" value="b"> where</label>
+              <label><input type="radio" name="p6" value="c"> which</label>
+              <label><input type="radio" name="p6" value="d"> who</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">7.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p7" value="a"> thick</label>
+              <label><input type="radio" name="p7" value="b"> strong</label>
+              <label><input type="radio" name="p7" value="c"> large</label>
+              <label><input type="radio" name="p7" value="d"> high</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">8.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p8" value="a"> shows</label>
+              <label><input type="radio" name="p8" value="b"> means</label>
+              <label><input type="radio" name="p8" value="c"> does</label>
+              <label><input type="radio" name="p8" value="d"> says</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">9.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p9" value="a"> across</label>
+              <label><input type="radio" name="p9" value="b"> without</label>
+              <label><input type="radio" name="p9" value="c"> through</label>
+              <label><input type="radio" name="p9" value="d"> against</label>
+            </div>
+          </div>
+
+          <div class="pregunta-horizontal">
+            <span class="numero-pregunta">10.</span>
+            <div class="opciones">
+              <label><input type="radio" name="p10" value="a"> yet</label>
+              <label><input type="radio" name="p10" value="b"> or</label>
+              <label><input type="radio" name="p10" value="c"> but</label>
+              <label><input type="radio" name="p10" value="d"> and</label>
+            </div>
+          </div>
+
+          <div style="margin-top:1.5rem; display:flex; justify-content:flex-end;">
+            <button class="btn-nav enabled" type="submit">Enviar</button>
+          </div>
+        </form>
+
+      </div>
+    </section>
+
+    <div id="resultado"></div>
+  </main>
+
+  <script>
+    // Rellenar estas claves p1..p10 con las letras correspondientes ('a'|'b'|'c'|'d')
+    // El primer elemento (p0) es el ejemplo, por eso no se usa.
+    const respuestasCorrectas = {
+      // Ejemplo: p0: 'a',
+      p1: "d", // 1. place
+      p2: "d", // 2. argues
+      p3: "c", // 3. do
+      p4: "b", // 4. compete
+      p5: "a", // 5. wins
+      p6: "c", // 6. which
+      p7: "b", // 7. strong
+      p8: "b", // 8. means
+      p9: "c", // 9. through
+      p10: "d" // 10. and
+    };
+
+    // marcar visualmente la opción seleccionada
+    function activarSeleccionVisual() {
+      document.querySelectorAll('#formularioLeccion input[type="radio"]').forEach(input => {
+        input.addEventListener('change', () => {
+          const nombre = input.name;
+          document.querySelectorAll('input[name="' + nombre + '"]').forEach(i => {
+            const lab = i.closest('label');
+            if (lab) lab.classList.remove('seleccionada');
+          });
+          const labSel = input.closest('label');
+          if (labSel) labSel.classList.add('seleccionada');
+        });
+      });
+    }
+
+    // manejo de envío y cálculo
+    document.getElementById('formularioLeccion').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let correctas = 0, incorrectas = 0;
+      const detalles = [];
+      for (let i = 1; i <= 10; i++) {
+        const nombre = 'p' + i;
+        const seleccionElem = document.querySelector('input[name="' + nombre + '"]:checked');
+        const correctaValor = respuestasCorrectas[nombre];
+        const correctaElem = correctaValor ? Array.from(document.querySelectorAll('input[name="' + nombre + '"]')).find(x => x.value === correctaValor) : null;
+        const textoCorrecta = correctaElem ? correctaElem.closest('label').textContent.trim() : '—';
+        if (!seleccionElem) {
+          incorrectas++;
+          detalles.push({ i: i, estado: 'sin-responder', user: 'Sin responder', correcta: textoCorrecta });
+          continue;
+        }
+        const textoUsuario = seleccionElem.closest('label').textContent.trim();
+        if (correctaValor && seleccionElem.value === correctaValor) {
+          correctas++;
+          detalles.push({ i: i, estado: 'correcta', user: textoUsuario, correcta: textoCorrecta });
+        } else {
+          incorrectas++;
+          detalles.push({ i: i, estado: 'incorrecta', user: textoUsuario, correcta: textoCorrecta });
+        }
+      }
+
+      const htmlDetalle = detalles.map((d, idx) => {
+        const clase = d.estado === 'correcta' ? 'correcta' : (d.estado === 'incorrecta' ? 'incorrecta' : '');
+        const estadoLabel = d.estado === 'correcta' ? 'Correcta' : (d.estado === 'incorrecta' ? 'Incorrecta' : 'Sin responder');
+        return `<div class="detalle-item ${clase}" style="animation-delay: ${idx * 0.08}s;">
+                  <div class="meta">Pregunta ${d.i} · ${estadoLabel}</div>
+                  <div class="detalles">
+                    <div>Tu respuesta: <strong>${d.user}</strong></div>
+                    <div>Correcta: <strong>${d.correcta}</strong></div>
+                  </div>
+                </div>`;
+      }).join('');
+
+      document.getElementById('resultado').innerHTML = `
+        <div class="resultado-panel">
+          <div style="text-align:center;margin-bottom:18px;">
+            <h2 style="margin:0;color:#0b63d3;font-size:2.5rem;font-weight:900;text-shadow:0 4px 12px rgba(11,99,211,0.2);">🎉 Resultados 🎉</h2>
+          </div>
+          <div class="resumen-counts">
+            <div class="badge ok">✅ Correctas: ${correctas}</div>
+            <div class="badge bad">❌ Incorrectas: ${incorrectas}</div>
+          </div>
+          <div class="detalle-list">${htmlDetalle}</div>
+          <div style="text-align: center; margin: 30px 0;">
+            <button onclick="location.href='../Evaluar.html'" style="
+              padding: 15px 30px;
+              font-size: 18px;
+              font-weight: bold;
+              background: linear-gradient(90deg, #2563eb 60%, #1e40af 100%);
+              color: white;
+              border: none;
+              border-radius: 12px;
+              cursor: pointer;
+              box-shadow: 0 4px 16px rgba(30,64,175,0.3);
+              transition: transform 0.2s, box-shadow 0.2s;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(30,64,175,0.4)'" 
+               onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 16px rgba(30,64,175,0.3)'">
+              🔄 Hacer otra evaluación
+            </button>
+          </div>
+        </div>
+      `;
+
+      // ocultar formulario y texto para centrar resultados
+      const formulario = document.getElementById('formularioLeccion');
+      if (formulario) formulario.style.display = 'none';
+      const textoLeccionHide = document.querySelector('.zona-lectura');
+      if (textoLeccionHide) textoLeccionHide.style.display = 'none';
+      const titulo = document.querySelector('main.contenido h1');
+      if (titulo) titulo.style.display = 'none';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => activarSeleccionVisual());
+  </script>
+</body>
+</html>
